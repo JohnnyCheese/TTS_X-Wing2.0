@@ -363,7 +363,7 @@ xwaPilotDb['dengar-armedanddangerous'] = {
     charge = 1,
     initiative = 6,
     texture = 'standard',
-    action_set = { 'F', 'TL', 'BR', 'Rot' },
+    action_set = { 'F', 'C', 'TL', 'BR', 'Rot' },
     standardized_loadout = true,
     standardized_upgrades = {
         { name = 'R2-G8', limited = 1, charge = 2 },
