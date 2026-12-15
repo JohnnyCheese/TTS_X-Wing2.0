@@ -92,4 +92,50 @@ masterUpgradesDB['formedup-rsl'] = {
     }
 }
 
+-- Customized N-1 Starfighter (2026)
+
+masterUpgradesDB['r3agromech'] = {
+    name = 'R3 Agromech',
+    slot = 'Astromech',
+    add_action = { 'R' },
+    restriction = {
+        faction = { ['scumandvillainy'] = true }
+    }
+}
+
+masterUpgradesDB['r5d4'] = {
+    name = 'R5-D4',
+    slot = 'Astromech',
+    restriction = {
+        faction = { ['scumandvillainy'] = true, ['rebelalliance'] = true }
+    }
+}
+
+masterUpgradesDB['thearmorer'] = {
+    name = 'The Armorer',
+    slot = 'Crew',
+    limited = 1,
+    restriction = {
+        keywords = { 'Mandalorian' }
+    }
+}
+
+masterUpgradesDB['thetwins'] = {
+    name = 'The Twins',
+    slot = 'Crew',
+    limited = 2,
+    restriction = {
+        faction = { ['scumandvillainy'] = true }
+    }
+}
+
+masterUpgradesDB['pelismasterpiece'] = {
+    name = 'Peli's Masterpiece',
+    slot = 'Title',
+    limited = 1,
+    restriction = {
+        ship = { ['customizedn1starfighter'] = true }
+    }
+}
+
 return masterUpgradesDB

@@ -30,4 +30,31 @@ masterShipDB['yt2400lightfreighter2023'] = {
     keywords = { 'Freighter' }
 }
 
+masterShipDB['customizedn1starfighter'] = {
+    name = 'Customized N-1 Starfighter',
+    hull = 3,
+    shield = 2,
+    size = 'small',
+    proximity_hider = true,
+    agility = 2,
+    textures = {
+        kai =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/kai.png',
+        twins =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/twins.png',
+        r5d4 =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/r5d4.png',
+        sector =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/sector.png',
+        mandalorian =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/mandalorian.jpg'
+    },
+    factions = { ['scumandvillainy'] = true },
+    arcs = { fixed = { range = 3, type = { 'front' } } },
+    mesh =
+    'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/MandoN1.obj'
+     move_set = { 
+'wbl1', 'rs1', 'wbr1', 'wtl2', 'bbl2', 'bs2', 'bbr2', 'wre2', 'rbl3s', 'wtl3', 'bbl3', 'bs3', 'bbr3', 'wtr3', 'rbr3s', 'ws4', 'ws5', 'rk5' },
+}
+
 return masterShipDB
