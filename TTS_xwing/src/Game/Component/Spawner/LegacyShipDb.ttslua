@@ -38,21 +38,21 @@ masterShipDB['customizedn1starfighter'] = {
     proximity_hider = true,
     agility = 2,
     textures = {
-        yellow =
-        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/yellow.jpg',
-        silver =
-        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/silver.jpg',
-        black =
-        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/black.jpg',
-        jinata =
-        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/jinata.jpg',
+        kai =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/kai.png',
+        twins =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/twins.png',
+        r5d4 =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/r5d4.png',
+        sector =
+        'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/sector.png',
         mandalorian =
         'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/Textures/mandalorian.jpg'
     },
     factions = { ['scumandvillainy'] = true },
     arcs = { fixed = { range = 3, type = { 'front' } } },
     mesh =
-    'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/N1.obj'
+    'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/small/customizedn1starfighter/MandoN1.obj'
      move_set = { 
 'wbl1', 'rs1', 'wbr1', 'wtl2', 'bbl2', 'bs2', 'bbr2', 'wre2', 'rbl3s', 'wtl3', 'bbl3', 'bs3', 'bbr3', 'wtr3', 'rbr3s', 'ws4', 'ws5', 'rk5' },
 }
