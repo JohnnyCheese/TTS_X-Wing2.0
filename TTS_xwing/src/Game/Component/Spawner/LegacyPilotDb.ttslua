@@ -1138,4 +1138,63 @@ masterPilotDB['fn2187-wat1'] = {
     keywords = { 'TIE' },
 }
 
+-- Customized N-1 Starfighter (2026)
+
+masterPilotDB['r5d4'] = {
+    name = 'R5D4',
+    faction = 'scumandvillainy',
+    limited = 1,
+    ship_type = 'customizedn1starfighter',
+    slots = { 'Torpedo', 'Crew', 'Modification' },
+    initiative = 0,
+    texture = 'black',
+    action_set = { 'C', 'TL', 'E', 'BR', 'B' },
+    keywords = { 'Droid' },
+}
+
+masterPilotDB['themandalorian-customizedn1starfighter'] = {
+    name = 'The Mandalorian',
+    faction = 'scumandvillainy',
+    limited = 1,
+    ship_type = 'customizedn1starfighter',
+    slots = { 'Torpedo', 'Talent', 'Modification', 'Astromech' },
+    initiative = 5,
+    texture = 'mandalorian',
+    action_set = { 'F', 'TL', 'E', 'BR', 'B' },
+    keywords = { 'Mandalorian' },
+}
+
+masterPilotDB['leemakai-customizedn1starfighter'] = {
+    name = 'Leema Kai',
+    faction = 'scumandvillainy',
+    limited = 1,
+    ship_type = 'customizedn1starfighter',
+    slots = { 'Torpedo', 'Talent', 'Tech', 'Astromech' },
+    initiative = 5,
+    texture = 'jinata',
+    action_set = { 'F', 'TL', 'E', 'BR', 'B' },
+}
+
+masterPilotDB['The Twins'] = {
+    name = 'thetwins',
+    faction = 'scumandvillainy',
+    limited = 2,
+    ship_type = 'customizedn1starfighter',
+    slots = { 'Torpedo', 'Talent', 'Modification', 'Astromech' },
+    initiative = 3,
+    texture = 'silver',
+    action_set = { 'F', 'TL', 'E', 'BR', 'B' },
+}
+
+masterPilotDB['Sector Warlord'] = {
+    name = 'sectorwarlord',
+    faction = 'scumandvillainy',
+    limited = 2,
+    ship_type = 'customizedn1starfighter',
+    slots = { 'Torpedo', 'Talent', 'Modification', 'Astromech' },
+    initiative = 2,
+    texture = 'yellow',
+    action_set = { 'F', 'TL', 'E', 'BR', 'B' },
+}
+
 return masterPilotDB
