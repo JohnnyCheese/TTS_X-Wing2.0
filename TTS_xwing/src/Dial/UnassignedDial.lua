@@ -465,6 +465,7 @@ function performMove(P)
         prevMan = setMan
         setMan = nil
         Global.call("API_SetDial", { dial = self, set = false })
+        self.UI.setAttribute("ManBtnGroup", "allowSwitchOff", "true")
         self.UI.setAttribute(manButtonId, "isOn", "false")
     end
 end
@@ -529,6 +530,7 @@ function performTalon(P, option, id)
     prevMan = setMan
     setMan = nil
     Global.call("API_SetDial", { dial = self, set = false })
+    self.UI.setAttribute("ManBtnGroup", "allowSwitchOff", "true")
     self.UI.setAttribute(manButtonId, "isOn", "false")
 end
 
@@ -1059,6 +1061,7 @@ function resetDial(enable)
     self.UI.setAttribute("moveWindow", "active", "true")
     self.UI.setAttribute("moveWindow", "textColor", "#FFFFFF")
     if manButtonId then
+        self.UI.setAttribute("ManBtnGroup", "allowSwitchOff", "true")
         self.UI.setAttribute(manButtonId, "isOn", "false")
     end
     Global.call("API_AssignDial", { dial = self, ship = nil })
