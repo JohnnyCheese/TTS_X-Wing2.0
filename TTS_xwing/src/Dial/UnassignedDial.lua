@@ -136,8 +136,40 @@ local function clearManeuverButtons()
 end
 
 
+-- During a flip the offset XML UI hit box can become the only solid collider.
+-- Keep the pivot and inertia on the dial. Greg Kash measured these coefficients
+-- on the bare dial model, with inertia normalized by mass and radius scale squared.
+local pinnedX, pinnedY, pinnedMass
+
+local function pinDialPhysics()
+    local rb = self.getComponent('Rigidbody')
+    if not rb then return end
+
+    local scale = self.getScale()
+    local mass = rb.get('mass')
+    if scale.x == pinnedX and scale.y == pinnedY and mass == pinnedMass
+        and rb.get('automaticCenterOfMass') == false
+        and rb.get('automaticInertiaTensor') == false then
+        return
+    end
+
+    local spread = mass * scale.x * scale.x
+    rb.set('automaticCenterOfMass', false)
+    rb.set('automaticInertiaTensor', false)
+    rb.set('centerOfMass', Vector(0, 0.11808 * scale.y, 0))
+    rb.set('inertiaTensor', Vector(0.577 * spread, 1.149 * spread, 0.577 * spread))
+    pinnedX, pinnedY, pinnedMass = scale.x, scale.y, mass
+end
+
+local function checkDialPhysics()
+    -- Component access can fail while the object is loading. Retry on the next check.
+    pcall(pinDialPhysics)
+end
+
 -- Restore self state
 function onLoad(savedData)
+    checkDialPhysics()
+    Wait.time(checkDialPhysics, 1, -1)
     --self.UI.setCustomAssets(assetTable)
     clearDial()
     if savedData ~= nil and savedData ~= "" then
@@ -197,6 +229,7 @@ function clearDial()
 end
 
 function onFlip()
+    checkDialPhysics()
     local face_down = not self.is_face_down
     redraw(face_down)
 end
@@ -533,6 +566,7 @@ function performTalon(P, option, id)
 end
 
 function onPickUp(player_color)
+    checkDialPhysics()
     if assignedShip == nil then
         pColor = self.held_by_color
     end
