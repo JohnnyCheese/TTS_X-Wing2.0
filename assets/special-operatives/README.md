@@ -4,11 +4,11 @@ Card faces come from the X-Wing Alliance fan expansion effective December 20, 20
 
 The XWA DataPad uses the 50P-2.2 points IDs. Power Diverted uses the combined name for points and also accepts the short YASB ID. Maneuver-Assist and Target-Assist retain their existing IDs with updated XWA card faces and ship restrictions.
 
-## Ship models
+## Ship preview
 
-![Omicron, First Order Heavy, CIS Sheathipede and the five Resistance Racers](ships.jpg)
+![CrazyVulcan’s five Resistance Racers, First Order Heavy and three liveries each for the CIS Sheathipede and Omicron](ships.jpg)
 
-Top row from left to right shows the Omicron, First Order Heavy, CIS Sheathipede and Torra Doza. The bottom row shows Griff Halloran, Hype Fazon, Bo Keevil and Freya Fenris. Models are shown at different scales.
+**Models and skins by CrazyVulcan.** These twelve renders preview the proposed replacements at different scales. The playable assets in this branch still use the original builds.
 
 ## In-game checks
 
