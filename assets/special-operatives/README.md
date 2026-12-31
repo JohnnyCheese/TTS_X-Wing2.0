@@ -6,7 +6,7 @@ The XWA DataPad uses the 50P-2.2 points IDs. Power Diverted uses the combined na
 
 ## Ship preview
 
-Ship models and skins by **Kes**, **CrazyVulcan**, and **Roberto Mendez Torres**.
+**CrazyVulcan** created the models and skins for all five Resistance Racers. **Kes** created the models and skins for the Omicron, CIS Sheathipede, and First Order TIE/rb Heavy. **Roberto Mendez Torres** assisted with integration.
 
 ![Five Resistance Racers, First Order Heavy and three liveries each for the CIS Sheathipede and Omicron](ships.jpg)
 
@@ -37,4 +37,6 @@ Players handle ability timing, action costs, and charge spending. External XWS i
 
 ## Gallery credits
 
-Thanks to **Kes**, **CrazyVulcan**, and **Roberto Mendez Torres** for their contributions to the Special Operatives models and skins.
+- **Kes** — Omicron, CIS Sheathipede, and First Order TIE/rb Heavy models and skins.
+- **CrazyVulcan** — all five Resistance Racer models and skins.
+- **Roberto Mendez Torres** — integration assistance.
