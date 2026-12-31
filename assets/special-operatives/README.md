@@ -1,14 +1,16 @@
 # Special Operatives Reinforcements Pack
 
-Card faces come from the X-Wing Alliance fan expansion effective December 20, 2026 (pnp-special-ops.pdf, pages 2–13). The expansion credits and playtest acknowledgements appear on page 1 of that document. The Omicron model is a simplified, UV-textured version of Charlie Hill’s supplied Meshy OBJ.
+Card faces come from the X-Wing Alliance fan expansion effective December 20, 2026 (pnp-special-ops.pdf, pages 2–13). The expansion credits and playtest acknowledgements appear on page 1 of that document. The original Omicron model in the playable build is a simplified, UV-textured version of Charlie Hill’s supplied Meshy OBJ.
 
 The XWA DataPad uses the 50P-2.2 points IDs. Power Diverted uses the combined name for points and also accepts the short YASB ID. Maneuver-Assist and Target-Assist retain their existing IDs with updated XWA card faces and ship restrictions.
 
 ## Ship preview
 
-![CrazyVulcan’s five Resistance Racers, First Order Heavy and three liveries each for the CIS Sheathipede and Omicron](ships.jpg)
+**CrazyVulcan** created the models and skins for all five Resistance Racers. **Kes** created the models and skins for the Omicron, CIS Sheathipede, and First Order TIE/rb Heavy.
 
-**Models and skins by CrazyVulcan.** These twelve renders preview the proposed replacements at different scales. The playable assets in this branch still use the original builds.
+![Five Resistance Racers, First Order Heavy and three liveries each for the CIS Sheathipede and Omicron](ships.jpg)
+
+These twelve renders preview the proposed replacements at different scales. The playable assets in this branch still use the original builds.
 
 ## In-game checks
 
@@ -32,3 +34,8 @@ Run `lua5.3 Test/Game/Component/Spawner/SpecialOperatives_Test.lua` from `TTS_xw
 - Check the builder rejects a second solitary relay and rechecks Bad Batch eligibility when a pilot leaves the squad.
 
 Players handle ability timing, action costs, and charge spending. External XWS imports assume a legal squad.
+
+## Gallery credits
+
+- **Kes** — Omicron, CIS Sheathipede, and First Order TIE/rb Heavy models and skins.
+- **CrazyVulcan** — all five Resistance Racer models and skins.
