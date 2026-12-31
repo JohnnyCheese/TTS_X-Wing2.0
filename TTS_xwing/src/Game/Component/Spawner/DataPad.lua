@@ -6,7 +6,7 @@
 -- Script has 3 main modules: FFG spawner, TTS spawner and Squad Builder.
 -- FFG spawner receives the link for a saved FFG web site squad and spawns said squad.
 -- TTS spawner receives a string containingthe name of all pilots and upgrades and set up a table wich will be passed to the global newSpawner function.
--- Squad Builder offers options to build a squad, but does not apply any restrictions other than faction specific cards.
+-- Squad Builder offers options to build a squad, checks common restrictions without validating every card rule.
 -- The cards with the same name are diferentiated by faction when possible, and will if needed, the script inquires the player wich version is being summoned.
 -- The inquire happens in cases of pilots on the same faction using different ships (Sabine, Ezra, "Zeb") and in cases of upgrades with the same name (R2-D2 crew and astromech)
 -- ~~~~~~
@@ -646,7 +646,10 @@ function xwsSpawn(list, playerColor)
             if pilot.upgrades then
                 local upgradeCount = 1
                 for slot, upgrades in pairs(pilot.upgrades) do
-                    for i, upgrade_xws_id in pairs(upgrades) do
+                    for i, id in pairs(upgrades) do
+                        -- YASB exports the short name. XWA points use both sides.
+                        local upgrade_xws_id = id == 'powerdiverted-specialoperatives'
+                            and 'powerdivertedturretspowerdivertedordnance-specialoperatives' or id
                         if masterUpgradesDB[upgrade_xws_id] == nil then
                             printToAll("Unable to find upgrade with xws value: " .. upgrade_xws_id, { 1, 0, 0 })
                             break;
@@ -1112,8 +1115,7 @@ function idSpawner(idTable)
             fList.Customization[pilotName].model = masterPilotDB[pilot_xws_id].tint_friendly.mesh
         end
         --fList.Pilots[k].tint = tintColors[pilotIndicators[k]]
-        --fList.Pilots[k].card = masterPilotDB[pilot_xws_id].card
-        fList.Pilots[k].card = "{verifycache}https://raw.githubusercontent.com/" ..
+        fList.Pilots[k].card = masterPilotDB[pilot_xws_id].card or "{verifycache}https://raw.githubusercontent.com/" ..
             repo .. "/x-wing2.0-project-goldenrod/" ..
             Format .. "/src/images/En/pilots/" .. pilot_xws_id .. ".png"
         fList.Pilots[k].cardB = cardBackDB[fList.Faction]
@@ -1121,6 +1123,7 @@ function idSpawner(idTable)
         fList.Pilots[k].standardized_upgrades = masterPilotDB[pilot_xws_id].standardized_upgrades
         local Ship = masterPilotDB[pilot_xws_id].ship_type
         fList.Pilots[k].Ship = Ship
+        fList.Pilots[k].ShipIconUrl = masterShipDB[Ship].icon_url
         fList.Pilots[k].peg = masterShipDB[Ship].peg
         fList.Pilots[k].Size = masterShipDB[Ship].size
         fList.Pilots[k].Shield = masterPilotDB[pilot_xws_id].shield or masterShipDB[Ship].shield
@@ -1149,7 +1152,7 @@ function idSpawner(idTable)
             fList.Pilots[k].Data.arcs = table.deepcopy(masterShipDB[Ship].arcs)
         end
         fList.Pilots[k].Data.actSet = table.deepcopy(masterPilotDB[pilot_xws_id].action_set)
-        fList.Pilots[k].Data.executeOptions = masterPilotDB[pilot_xws_id].execute_options or {}
+        fList.Pilots[k].Data.executeOptions = table.deepcopy(masterPilotDB[pilot_xws_id].execute_options or {})
         fList.Pilots[k].Data.movethrough = masterPilotDB[pilot_xws_id].movethrough or false
         fList.Pilots[k].Data.ProximityHider = masterShipDB[Ship].proximity_hider or false
 
@@ -1219,11 +1222,10 @@ function idSpawner(idTable)
             fList.Pilots[k].list = fList.Pilots[k].list .. '   ' .. name .. ' (' .. tostring(cost) .. ')\n'
             loadout = loadout + cost
 
-            --fList.Upgrades[k][key].card = masterUpgradesDB[upgrade_xws_id].card
-            fList.Upgrades[k][key].card = "{verifycache}https://raw.githubusercontent.com/" ..
+            fList.Upgrades[k][key].card = masterUpgradesDB[upgrade_xws_id].card or "{verifycache}https://raw.githubusercontent.com/" ..
                 repo .. "/x-wing2.0-project-goldenrod/" ..
                 Format .. "/src/images/En/upgrades/" .. upgrade_xws_id .. ".png"
-            if masterUpgradesDB[upgrade_xws_id].dual == true then
+            if masterUpgradesDB[upgrade_xws_id].dual == true and not masterUpgradesDB[upgrade_xws_id].card_back then
                 fList.Upgrades[k][key].cardB = "{verifycache}https://raw.githubusercontent.com/" ..
                     repo .. "/x-wing2.0-project-goldenrod/" ..
                     Format .. "/src/images/En/upgrades/" .. upgrade_xws_id .. "-sideb.png"
@@ -1232,8 +1234,17 @@ function idSpawner(idTable)
             else
                 fList.Upgrades[k][key].cardB = masterUpgradesDB[upgrade_xws_id].card_back
             end
+            local replacements = masterUpgradesDB[upgrade_xws_id].maneuver_replacements
+            if replacements then
+                local moves = {}
+                for i, move in ipairs(fList.Pilots[k].Data.moveSet) do
+                    moves[i] = replacements[move] or move
+                end
+                fList.Pilots[k].Data.moveSet = moves
+            end
             for K, V in pairs(masterUpgradesDB[upgrade_xws_id].add_action or {}) do --Upgrades that adds an action to a ship
-                table.insert(fList.Pilots[k].Data.actSet, V)
+                local actions = fList.Pilots[k].Data.actSet
+                if not table.find(actions, V) then table.insert(actions, V) end
             end
             for K, V in pairs(masterUpgradesDB[upgrade_xws_id].add_squad_action or {}) do --upgrades that adds an action to the whole squad, sets up a list of actions that will be added later
                 table.insert(fList.sqdAction, V)
@@ -2007,7 +2018,80 @@ function relocateSpawned(args, player_color, alt_click)
     seq:start()
 end
 
+-- Count occupied slots as well as slots granted or removed by titles.
+local function remainingSlots(pilot, candidate)
+    local counts = { Command = 1 }
+    local function change(slot, amount)
+        slot = verifySlotName(slot)
+        counts[slot] = (counts[slot] or 0) + amount
+    end
+    local function apply(upgrade)
+        change(upgrade.slot, -1)
+        for _, slot in ipairs(upgrade.add_slots or {}) do change(slot, 1) end
+        for _, slot in ipairs(upgrade.remove_slots or {}) do change(slot, -1) end
+    end
+    local points = VERSION_DATA.pilots[pilot.id]
+    for _, slot in ipairs(points and points.slots or {}) do change(slot, 1) end
+    for _, slot in ipairs(masterPilotDB[pilot.id].add_slots or {}) do change(slot, 1) end
+    for _, item in ipairs(pilot.upgrades) do apply(masterUpgradesDB[item.id]) end
+    if candidate then apply(candidate) end
+    return counts
+end
+
+local function hasSquadKeyword(upgrade)
+    local rule = upgrade.restriction
+    if not rule or not rule.squad_keyword or rule.exempt_faction == partList.Faction then return true end
+    for _, pilot in ipairs(partList.Pilots) do
+        for _, keyword in ipairs(pilot.keywords or {}) do
+            if keyword == rule.squad_keyword then return true end
+        end
+    end
+    return false
+end
+
+local function isSolitary(id)
+    local data = VERSION_DATA.upgrades[id]
+    for _, rule in ipairs(data and data.restrictions or {}) do
+        if rule.solitary then return true end
+    end
+    return false
+end
+
+local function canEquip(id, upgrade)
+    if not hasSquadKeyword(upgrade) then return false end
+    if upgrade.check_slots then
+        local slots = remainingSlots(partList.Pilots[shipIndex], upgrade)
+        for _, slot in ipairs(upgrade.remove_slots) do
+            if slots[verifySlotName(slot)] < 0 then return false end
+        end
+    end
+    if isSolitary(id) then
+        for _, pilot in ipairs(partList.Pilots) do
+            for _, item in ipairs(pilot.upgrades) do
+                if isSolitary(item.id) then return false end
+            end
+        end
+    end
+    return true
+end
+
 function builderSpawn()
+    -- Removing a title or a qualifying pilot can invalidate another selection.
+    for _, pilot in ipairs(partList.Pilots) do
+        for _, item in ipairs(pilot.upgrades) do
+            if not hasSquadKeyword(masterUpgradesDB[item.id]) then
+                printToAll(item.name .. ' requires a qualifying pilot in the squad.')
+                return
+            end
+        end
+        if masterPilotDB[pilot.id].ship_type == 'sheathipedeiclassshuttle' and VERSION_DATA.pilots[pilot.id] then
+            local slots = remainingSlots(pilot)
+            if (slots.Crew or 0) < 0 then
+                printToAll(pilot.name .. ' needs another Crew slot. Restore Lapiz Cutter or remove crew.')
+                return
+            end
+        end
+    end
     hasSpawned = true
     finalList = {}
     finalList.Pilots = {}
@@ -2035,30 +2119,18 @@ function selectShipGeneric(arg)
     self.clearButtons()
     shipIndex = arg
     local pilot_id = partList.Pilots[shipIndex].id
-    local pilot = masterPilotDB[pilot_id]
-    local free_slots = {}
+    local free_slots = remainingSlots(partList.Pilots[shipIndex])
     local loadout_value = 0
     local cost = 50
-    -- print("Slots for " .. pilot.name)
-    free_slots['Command'] = 1
     if VERSION_DATA.pilots[pilot_id] then
         loadout_value = VERSION_DATA.pilots[pilot_id].loadout
         cost = VERSION_DATA.pilots[pilot_id].cost
-        for _, slot in pairs(VERSION_DATA.pilots[pilot_id].slots) do
-            slot = verifySlotName(slot)
-            free_slots[slot] = (free_slots[slot] or 0) + 1
-            --   print(i .. ":" .. slot  )
-        end
-    end
-    for _, slot_id in pairs(pilot.add_slots or {}) do
-        local slot = verifySlotName(slot_id)
-        free_slots[slot] = (free_slots[slot] or 0) + 1
     end
 
     local loadout_cost = 0
 
     slot_buttons = {}
-    -- Alter free slots depending on equipped upgrades
+    -- Display occupied slots before available ones.
     for i, upgrade in pairs(partList.Pilots[shipIndex].upgrades) do
         --print("Upgrade " .. tostring(upgrade.name))
         local upgrade_entry = masterUpgradesDB[upgrade.id]
@@ -2066,16 +2138,6 @@ function selectShipGeneric(arg)
         loadout_cost = loadout_cost + upgrade.cost
         loadout_value = loadout_value + upgrade.loadout_modifier
         cost = cost + upgrade.point_modifier
-        for _, slot_id in pairs(upgrade_entry.add_slots or {}) do
-            local slot = verifySlotName(slot_id)
-            free_slots[slot] = (free_slots[slot] or 0) + 1
-        end
-        for _, slot_id in pairs(upgrade_entry.remove_slots or {}) do
-            local slot = verifySlotName(slot_id)
-            free_slots[slot] = (free_slots[slot] or 0) - 1
-        end
-        local slot = verifySlotName(upgrade_entry.slot)
-        free_slots[slot] = (free_slots[slot] or 0) - 1
     end
 
     for slot, num in pairs(free_slots) do
@@ -2134,18 +2196,10 @@ function selectShipGeneric(arg)
 end
 
 function removeShip()
-    partList.Pilots[shipIndex] = nil
-    partList.Upgrades[shipIndex] = nil
-    totalCost[shipIndex] = nil
-    for i, index in pairs(partList.Pilots) do
-        if i > shipIndex then
-            partList.Pilots[i - 1] = partList.Pilots[i]
-            partList.Pilots[i] = nil
-            partList.Upgrades[i - 1] = partList.Upgrades[i]
-            partList.Upgrades[i] = nil
-            totalCost[i - 1] = totalCost[i]
-            totalCost[i] = nil
-        end
+    local pilot = table.remove(partList.Pilots, shipIndex)
+    partList.nameCounts[pilot.name] = (partList.nameCounts[pilot.name] or 1) - 1
+    for _, upgrade in ipairs(pilot.upgrades) do
+        partList.nameCounts[upgrade.name] = (partList.nameCounts[upgrade.name] or 1) - 1
     end
     mainMenu()
 end
@@ -2232,6 +2286,7 @@ end
 
 function selectSlotGeneric(slotIndex)
     self.clearButtons()
+    availableUps = {}
 
     if slot_buttons[slotIndex].upgrade then
         for i, upgrade in pairs(partList.Pilots[shipIndex].upgrades) do
@@ -2320,7 +2375,7 @@ function selectSlotGeneric(slotIndex)
                     validUp = false
                 end
             end
-            if validUp == true then
+            if validUp and canEquip(upgrade_xws_id, up) then
                 local title = ''
                 if up.title ~= nil then
                     title = '\n' .. up.title
@@ -3107,6 +3162,7 @@ validSlotNames = {
 }
 
 function verifySlotName(slot)
+    if slot == 'Tactical Relay' then return 'Relay' end
     if validSlotNames[slot] ~= true then
         local message = 'Invalid upgrade slot key: ' .. tostring(slot)
         if printToAll ~= nil then

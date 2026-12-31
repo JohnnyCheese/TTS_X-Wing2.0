@@ -2426,4 +2426,60 @@ masterShipDB['tridentclassassaultship'] = {
     keywords = { 'Assault Ship' }
 }
 
+-- Special Operatives Reinforcements Pack
+local specialOps = 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/special-operatives/'
+local omicronAssets = 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/large/omicronclassattackshuttle/'
+masterShipDB['omicronclassattackshuttle'] = {
+    name = 'Omicron-class Attack Shuttle',
+    hull = 6, shield = 4, agility = 1, size = 'large',
+    factions = { galacticrepublic = true, scumandvillainy = true },
+    mesh = omicronAssets .. 'omicron.obj',
+    textures = { standard = omicronAssets .. 'Textures/standard.png' },
+    icon_url = specialOps .. 'icons/omicronclassattackshuttle.png',
+    arcs = { fixed = { range = 3, type = { 'frontback' } } },
+    move_set = { 'bbl1', 'bs1', 'bbr1', 'wtl2', 'wbl2', 'bs2', 'wbr2', 'wtr2',
+        'rtl3', 'rbl3', 'ws3', 'rbr3', 'rtr3', 'rs4', 'rk4' }
+}
+
+-- The CIS shuttle keeps the original dial and arcs.
+local sheathipede = masterShipDB['sheathipedeclassshuttle']
+masterShipDB['sheathipedeiclassshuttle'] = {
+    name = 'Sheathipede I-class Shuttle',
+    hull = 4, shield = 1, agility = 2, size = 'small',
+    factions = { separatistalliance = true },
+    mesh = specialOps .. 'sheathipede.obj', textures = { standard = specialOps .. 'sheathipede.png' },
+    icon_url = specialOps .. 'icons/sheathipedeiclassshuttle.png',
+    arcs = sheathipede.arcs, move_set = sheathipede.move_set
+}
+
+local heavy = masterShipDB['tierbheavy']
+masterShipDB['firstordertierbheavy'] = {
+    name = 'First Order TIE/rb Heavy',
+    hull = 6, shield = 2, agility = 1, size = 'medium',
+    factions = { firstorder = true },
+    mesh = heavy.mesh,
+    icon_url = specialOps .. 'icons/firstordertierbheavy.png',
+    textures = { firstorder = 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/ships-v2/medium/tierbheavy/textures/firstorder.png' },
+    arcs = heavy.arcs, move_set = heavy.move_set, cannon_follow_turret = 'main',
+    keywords = { 'TIE' }
+}
+
+local fireball = masterShipDB['fireball']
+masterShipDB['resistanceracer'] = {
+    name = 'Resistance Racer',
+    hull = 6, shield = 0, agility = 2, size = 'small',
+    factions = { resistance = true },
+    mesh = specialOps .. 'racer/racer.obj',
+    textures = {
+        standard = specialOps .. 'racer/doza.png',
+        doza = specialOps .. 'racer/doza.png',
+        keevil = specialOps .. 'racer/keevil.png',
+        fazon = specialOps .. 'racer/fazon.png',
+        halloran = specialOps .. 'racer/halloran.png',
+        fenris = specialOps .. 'racer/fenris.png'
+    },
+    icon_url = specialOps .. 'icons/resistanceracer.png',
+    arcs = fireball.arcs, move_set = fireball.move_set
+}
+
 return masterShipDB

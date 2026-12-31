@@ -1,0 +1,34 @@
+# Special Operatives Reinforcements Pack
+
+Card faces come from the X-Wing Alliance fan expansion effective December 20, 2026 (pnp-special-ops.pdf, pages 2–13). The expansion credits and playtest acknowledgements appear on page 1 of that document. The Omicron model is a simplified, UV-textured version of Charlie Hill’s supplied Meshy OBJ.
+
+The XWA DataPad uses the 50P-2.2 points IDs. Power Diverted uses the combined name for points and also accepts the short YASB ID. Maneuver-Assist and Target-Assist retain their existing IDs with updated XWA card faces and ship restrictions.
+
+## Ship models
+
+![Omicron, First Order Heavy, CIS Sheathipede and the five Resistance Racers](ships.jpg)
+
+Top row from left to right shows the Omicron, First Order Heavy, CIS Sheathipede and Torra Doza. The bottom row shows Griff Halloran, Hype Fazon, Bo Keevil and Freya Fenris. Models are shown at different scales.
+
+## In-game checks
+
+Choose XWA Points and import this model test through the XWS Spawner.
+
+```json
+{"name":"Hunter test","faction":"galacticrepublic","ruleset":"XWA","version":"50P-2.2","pilots":[{"id":"hunter-specialoperatives","ship":"omicronclassattackshuttle","upgrades":{"title":["themarauder-specialoperatives"],"crew":["echo-specialoperatives"]}}]}
+```
+
+Check the model nose against the front arc, clearance at the wingtips, 4 shields, 3 pilot charges, 2 Echo charges and 15 maneuvers. Test the rear arc and red speed-4 K-turn. For a K-wing, flip Power Diverted and check the Ordnance side.
+
+Each of the five Resistance Racers has a dedicated mesh and paint scheme. Torra Doza uses the default Racer mesh. The Separatist shuttle has its own model and paint scheme. The First Order Heavy uses a separate paint scheme on the Imperial mesh. The four new chassis have distinct base icons. Use asset URLs for the branch hosting the files when testing before merge.
+
+## Regression checks
+
+Run `lua5.3 Test/Game/Component/Spawner/SpecialOperatives_Test.lua` from `TTS_xwing/src`. The offline harness checks spawn data and builder choices using small points fixtures.
+
+- Equip Maneuver-Assist on one of two Heavies. Only its speed-3 straight and banks should turn blue. All three MGK configurations should offer Calculate.
+- Choose a turn with Bo Keevil and check the alternative sideslip. Check conditional Boost on the four other Racers.
+- Equip Lapiz Cutter on Rune Haako and fill both Crew slots with Poggle. Removing the title should require resolving the Crew shortage before spawning.
+- Check the builder rejects a second solitary relay and rechecks Bad Batch eligibility when a pilot leaves the squad.
+
+Players handle ability timing, action costs, and charge spending. External XWS imports assume a legal squad.

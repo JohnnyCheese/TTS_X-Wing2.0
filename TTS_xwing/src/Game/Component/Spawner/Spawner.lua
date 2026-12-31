@@ -674,6 +674,17 @@ local function resolvePilotTexture(pilot, pilotCustomization, pilotName)
     return nil
 end
 
+-- Older Workshop bases do not yet carry the expansion icons.
+local function ensureShipIcon(ship, pilot)
+    if not pilot.ShipIconUrl then return end
+    local assets = ship.UI.getCustomAssets() or {}
+    for _, asset in ipairs(assets) do
+        if asset.name == pilot.Ship then return end
+    end
+    table.insert(assets, { name = pilot.Ship, url = pilot.ShipIconUrl })
+    ship.UI.setCustomAssets(assets)
+end
+
 local function spawnCompositeShipBase(context, pilot, pilotName, texture, modeltint)
     local session = context.session
     local spawnCard = context.spawnCard
@@ -717,6 +728,7 @@ local function spawnCompositeShipBase(context, pilot, pilotName, texture, modelt
         material = 1,
         type = 1
     })
+    ensureShipIcon(newShip, pilot)
     newShip.setTable("Data", pilot.Data)
     newShip.setLock(true)
     if pilot.Data.ProximityHider then
