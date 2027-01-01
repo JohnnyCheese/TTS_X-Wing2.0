@@ -543,23 +543,6 @@ function SpawnCustomizer()
     local sizemod = { small = 1.0, medium = 0.75, large = 0.5, huge = 0.25 }
     local data = self.getTable('Data')
     local scaleMod = sizemod[data.Size] or 1.0
-    local customizer = nil
-    customizer = spawnObject({
-        type         = "Custom_Model",
-        position     = self.getPosition() - self.getTransformRight() * 3.5,
-        rotation     = self.getRotation(),
-        scale        = self.getScale() * scaleMod,
-        sound        = false,
-        snap_to_grid = false,
-    })
-    local texture_url = data.textures[data.texture]
-    customizer.setCustomObject({
-        type = 0,
-        material = 3,
-        mesh = data.mesh or
-            'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/models/minisculebox.obj',
-        diffuse = texture_url,
-    })
     local configs = {}
     if data.Config then
         for _, config in pairs(data.Config.States) do
@@ -569,15 +552,29 @@ function SpawnCustomizer()
     local tint = Color.White
     for _, attachment in pairs(self.getAttachments()) do
         if attachment.name == "Config" or attachment.name == "Ship" then
-            part = self.removeAttachment(attachment.index)
+            local part = self.removeAttachment(attachment.index)
             tint = part.getColorTint()
             self.addAttachment(part)
             break
         end
     end
-    customizer.setColorTint(tint)
-    customizer.setTable("Configs", configs)
-    customizer.setLuaScript(customizer_script)
+    spawnObjectData({
+        data = {
+            Name = "Custom_Model",
+            CustomMesh = {
+                MeshURL = data.mesh or 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/models/minisculebox.obj',
+                DiffuseURL = data.textures[data.texture],
+                TypeIndex = 0, MaterialIndex = 3
+            },
+            ColorDiffuse = {r=tint.r, g=tint.g, b=tint.b},
+            LuaScript = customizer_script,
+            LuaScriptState = JSON.encode({configs=configs})
+        },
+        position = self.getPosition() - self.getTransformRight() * 3.5,
+        rotation = self.getRotation(),
+        scale = self.getScale() * scaleMod,
+        sound = false, snap_to_grid = false
+    })
 end
 
 function SetInitiative(args)

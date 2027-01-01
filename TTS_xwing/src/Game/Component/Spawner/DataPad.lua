@@ -150,6 +150,13 @@ VERSION_DATA = {
 
 -- on load initiate the process
 function onLoad(save_state)
+    self.addContextMenuItem("Refresh XWA points online", function()
+        if VERSION_DATA.ruleset == 'XWA' then
+            refreshPoints()
+        else
+            printToAll("Select XWA points first.")
+        end
+    end)
     initiate()
 end
 
@@ -457,77 +464,55 @@ function xwsLoad(playerColor)
     end
 end
 
+local revisionId = 0
+local lastXwaPoints
+
+local function buildPoints(ruleset, files)
+    local data = { pilots = {}, upgrades = {}, ruleset = ruleset }
+    for name, entries in pairs(files) do
+        if name == 'upgrades' then
+            loadUpgrades(ruleset, entries, data)
+        else
+            loadPilots(ruleset, entries, data)
+        end
+    end
+    assert(next(data.pilots) and next(data.upgrades), 'Incomplete points revision')
+    return data
+end
+
+function refreshPoints()
+    revisionId = revisionId + 1
+    local id = revisionId
+    local ruleset = VERSION_DATA.ruleset
+    local download = require("Game.Component.Spawner.PointsLoader")
+    download(ruleset, function()
+        return id == revisionId and VERSION_DATA.ruleset == ruleset
+    end, function(files)
+        VERSION_DATA = buildPoints(ruleset, files)
+        if ruleset == 'XWA' then lastXwaPoints = VERSION_DATA end
+        printToAll("Live " .. ruleset .. " points loaded.")
+    end, function()
+        if ruleset == 'XWA' then
+            printToAll("XWA refresh failed. Keeping previous points.")
+        else
+            printToAll("Could not load " .. ruleset .. " points. Select the ruleset again to retry.")
+        end
+    end)
+end
+
 function loadPoints(ruleset)
-    if VERSION_DATA.ruleset == ruleset then
-        return
-    end
-    VERSION_DATA = {
-        pilots = {},
-        upgrades = {},
-        ruleset = ruleset
-    }
-    loadVersion(ruleset)
-end
-
-function loadVersion(ruleset)
-    WebRequest.get('https://raw.githubusercontent.com/eirikmun/xwing-points/main/points-version.json',
-        function(request)
-            if request.is_error then
-                print("Failed to load X-Wing points manifest.")
-            elseif request.is_done then
-                loadVersionData(ruleset, json.parse(request.text))
-            end
-        end)
-end
-
-function loadVersionData(ruleset, point_versions)
-    if point_versions[ruleset] then
-        WebRequest.get(
-            'https://raw.githubusercontent.com/eirikmun/xwing-points/main/' .. point_versions[ruleset].location,
-            function(request)
-                if request.is_error then
-                    print("Failed to load X-Wing points data for " .. ruleset .. " points version")
-                elseif request.is_done then
-                    loadVersionRevisions(ruleset, json.parse(request.text))
-                end
-            end)
+    if VERSION_DATA.ruleset == ruleset and next(VERSION_DATA.pilots) then return end
+    if ruleset == 'XWA' then
+        if not lastXwaPoints then
+            local snapshot = require("Game.Component.Spawner.XwaPoints")
+            lastXwaPoints = buildPoints(ruleset, JSON.decode(snapshot))
+        end
+        VERSION_DATA = lastXwaPoints
+        printToAll("Using saved XWA points while checking for updates.")
     else
-        print("Data for " .. ruleset .. " is not available")
+        VERSION_DATA = { pilots = {}, upgrades = {}, ruleset = ruleset }
     end
-end
-
-function loadVersionRevisions(ruleset, version_revisions)
-    if version_revisions.current_revision then
-        WebRequest.get(
-            'https://raw.githubusercontent.com/eirikmun/xwing-points/main/' .. version_revisions.current_revision,
-            function(request)
-                if request.is_error then
-                    print("Failed to load X-Wing points data for " .. ruleset .. " points version")
-                elseif request.is_done then
-                    loadVersionRevision(ruleset, json.parse(request.text))
-                end
-            end)
-    else
-        print("Current revision for " + ruleset + " is not available")
-    end
-end
-
-function loadVersionRevision(ruleset, version_revision)
-    for file, path in pairs(version_revision.files) do
-        URL = 'https://raw.githubusercontent.com/eirikmun/xwing-points/main/' .. path
-        WebRequest.get('https://raw.githubusercontent.com/eirikmun/xwing-points/main/' .. path,
-            function(request)
-                if request.is_error then
-                    print("Failed to " .. file .. " points data for " .. ruleset .. " points version")
-                elseif request.is_done then
-                    if file == "upgrades" then
-                        loadUpgrades(ruleset, json.parse(request.text))
-                    else
-                        loadPilots(ruleset, json.parse(request.text))
-                    end
-                end
-            end)
-    end
+    refreshPoints()
 end
 
 function normalizePointsValue(cost)
@@ -537,23 +522,25 @@ function normalizePointsValue(cost)
     return tonumber(cost)
 end
 
-function loadUpgrades(ruleset, upgrades)
+function loadUpgrades(ruleset, upgrades, target)
+    target = target or VERSION_DATA
     for upgrade_xws_id, upgrade in pairs(upgrades) do
         local cost = normalizePointsValue(upgrade.cost)
         if cost ~= nil then
             upgrade.cost = cost
-            VERSION_DATA.upgrades[upgrade_xws_id] = upgrade
+            target.upgrades[upgrade_xws_id] = upgrade
         end
     end
 end
 
-function loadPilots(ruleset, ships)
+function loadPilots(ruleset, ships, target)
+    target = target or VERSION_DATA
     for ship_xws_id, ship in pairs(ships) do
         for pilot_xws_id, pilot in pairs(ship) do
             local cost = normalizePointsValue(pilot.cost)
             if cost ~= nil then
                 pilot.cost = cost
-                VERSION_DATA.pilots[pilot_xws_id] = pilot
+                target.pilots[pilot_xws_id] = pilot
             end
         end
     end

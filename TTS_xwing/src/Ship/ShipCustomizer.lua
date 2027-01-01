@@ -1,17 +1,16 @@
 return [[
 announce_color = color(0.1,0.1,1.0)
 lockcount = 0
-local Configs = nil
 previous_tint = Color.White
 
 function onLoad(save_state)
-  if save_state then
+  if save_state and save_state ~= "" then
     state = JSON.decode(save_state)
     if state and state.ship_type then
       ship_type = state.ship_type
     end
     if state and state.configs then
-      Configs = state.configs
+      self.setTable("Configs", state.configs)
     end
   end
   local has_base = false
