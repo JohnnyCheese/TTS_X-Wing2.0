@@ -87,6 +87,12 @@ local defaultRequiredRoles = {
     d9a9fa = 'Defence Dice changer',
 }
 
+local staticDiceBagGuids = {
+    ['8a49f4'] = true,
+    ['edbe72'] = true,
+    ['3d426e'] = true,
+}
+
 local function dicePlatformPrefix(role)
     if role == 'Attack Dice changer' then
         return 'atkPlat'
@@ -197,6 +203,11 @@ end
 Layout.RequireFromGUID = function(guid)
     state.requiredObjectGuids = state.requiredObjectGuids or {}
     local currentGuid = state.requiredObjectGuids[guid] or guid
+    if staticDiceBagGuids[guid] and currentGuid ~= guid then
+        state.requiredObjectGuids[guid] = nil
+        currentGuid = guid
+        SaveState()
+    end
     local obj = getObjectFromGUID(currentGuid)
     if not obj and currentGuid ~= guid then
         state.requiredObjectGuids[guid] = nil
@@ -222,6 +233,10 @@ function onObjectStateChange(object, old_guid)
     debugLayout("state change event: old=" .. tostring(old_guid) .. " new=" .. describeObject(object) ..
         " oldRequired=" .. tostring(Layout.requiredGuids[old_guid] == true))
     if state.active and Layout.requiredGuids[old_guid] then
+        if staticDiceBagGuids[Layout.requiredOriginalGuids[old_guid] or old_guid] then
+            debugLayout("ignoring state change replacement for static dice bag guid " .. tostring(old_guid))
+            return
+        end
         Layout.pendingStateChanges[old_guid] = true
         Layout.ReplaceRequiredObject(old_guid, object, "state change event")
     end
