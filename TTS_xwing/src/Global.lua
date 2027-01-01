@@ -5794,6 +5794,23 @@ end
 
 EventSub.Register('onLoad', init_event_check)
 
+-- Older saves can contain these four abandoned spawner templates. Live tokens
+-- can also say "Unassigned", so never infer identity from proximity alone.
+local function cleanupLeakedSpawnerTokens()
+    local templates = { ['97421f'] = 'Energy', c47de0 = 'Force', ['9ae2f0'] = 'Charge', dc0633 = 'Shield' }
+    for guid, name in pairs(templates) do
+        local obj = getObjectFromGUID(guid)
+        if obj and obj.tag ~= 'Infinite' and obj.getName() == name and obj.getDescription() == 'Unassigned'
+            and not TokenModule.tokenAssignments[guid] and not obj.getVar(string.lower(name) .. '_owner') then
+            local pos = obj.getPosition()
+            if (pos.x - 15)^2 + pos.z^2 <= 25 then
+                obj.destruct()
+            end
+        end
+    end
+end
+EventSub.Register('onLoad', cleanupLeakedSpawnerTokens)
+
 -- This is called each frame
 function event_check()
     -- If description is not blank, try processing it
