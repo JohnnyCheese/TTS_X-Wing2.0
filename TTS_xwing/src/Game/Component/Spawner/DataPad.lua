@@ -112,7 +112,9 @@ cardBackDB.mc =
 'http://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/textures/cardback/ModConfig.jpg' -- mod and config
 
 
-masterShipDB = require("Game.Component.Spawner.ShipDb")
+amgShipDB = require("Game.Component.Spawner.ShipDb")
+xwaShipDB = require("Game.Component.Spawner.XwaShipDb")
+xwaMasterShipDB = table.join_sparse(amgShipDB, xwaShipDB)
 amgPilotDB = require("Game.Component.Spawner.PilotDb")
 amgUpgradesDB = require("Game.Component.Spawner.UpgradeDb")
 xwaPilotDB = require("Game.Component.Spawner.XwaPilotDb")
@@ -125,6 +127,7 @@ xwaMasterUpgradesDB = table.join_sparse(amgUpgradesDB, xwaUpgradesDB)
 legacyMasterPilotDB = table.join_sparse(amgPilotDB, legacyPilotDB)
 legacyMasterUpgradesDB = table.join_sparse(amgUpgradesDB, legacyUpgradesDB)
 
+masterShipDB = amgShipDB
 masterPilotDB = amgPilotDB
 masterUpgradesDB = amgUpgradesDB
 
@@ -197,13 +200,15 @@ function addResetButton()
 end
 
 function amgPoints()
+    masterShipDB = amgShipDB
     masterPilotDB = amgPilotDB
-    upgradeDB = amgUpgradesDB
+    masterUpgradesDB = amgUpgradesDB
     loadPoints("AMG")
     spawnOptions("AMG")
 end
 
 function xwaPoints()
+    masterShipDB = xwaMasterShipDB
     masterPilotDB = xwaMasterPilotDB
     masterUpgradesDB = xwaMasterUpgradesDB
     loadPoints("XWA")
@@ -211,6 +216,7 @@ function xwaPoints()
 end
 
 function x2poPoints()
+    masterShipDB = amgShipDB
     masterPilotDB = legacyMasterPilotDB
     masterUpgradesDB = legacyMasterUpgradesDB
     loadPoints("X2PO")
@@ -646,10 +652,7 @@ function xwsSpawn(list, playerColor)
             if pilot.upgrades then
                 local upgradeCount = 1
                 for slot, upgrades in pairs(pilot.upgrades) do
-                    for i, id in pairs(upgrades) do
-                        -- YASB exports the short name. XWA points use both sides.
-                        local upgrade_xws_id = id == 'powerdiverted-specialoperatives'
-                            and 'powerdivertedturretspowerdivertedordnance-specialoperatives' or id
+                    for i, upgrade_xws_id in pairs(upgrades) do
                         if masterUpgradesDB[upgrade_xws_id] == nil then
                             printToAll("Unable to find upgrade with xws value: " .. upgrade_xws_id, { 1, 0, 0 })
                             break;
@@ -838,6 +841,7 @@ end
 -- Single Spawner: Receives a string, then goes across all card names and spawns that card with its appropriate components.
 function singleSpawner()
     if VERSION_DATA.ruleset == "none" then
+        masterShipDB = xwaMasterShipDB
         masterPilotDB = xwaMasterPilotDB
         masterUpgradesDB = xwaMasterUpgradesDB
         loadPoints("XWA")
@@ -1115,7 +1119,7 @@ function idSpawner(idTable)
             fList.Customization[pilotName].model = masterPilotDB[pilot_xws_id].tint_friendly.mesh
         end
         --fList.Pilots[k].tint = tintColors[pilotIndicators[k]]
-        fList.Pilots[k].card = masterPilotDB[pilot_xws_id].card or "{verifycache}https://raw.githubusercontent.com/" ..
+        fList.Pilots[k].card = "{verifycache}https://raw.githubusercontent.com/" ..
             repo .. "/x-wing2.0-project-goldenrod/" ..
             Format .. "/src/images/En/pilots/" .. pilot_xws_id .. ".png"
         fList.Pilots[k].cardB = cardBackDB[fList.Faction]
@@ -1138,6 +1142,13 @@ function idSpawner(idTable)
         fList.Pilots[k].Data.mesh = masterPilotDB[pilot_xws_id].mesh or masterShipDB[Ship].mesh
         fList.Pilots[k].Data.texture = masterPilotDB[pilot_xws_id].texture
         fList.Pilots[k].Data.textures = masterShipDB[Ship].textures
+        -- A texture mapped to a distinct mesh cannot be cycled onto another model.
+        local data = fList.Pilots[k].Data
+        local meshes = masterShipDB[Ship].meshes
+        if meshes and meshes[data.texture] then
+            data.mesh = meshes[data.texture]
+            data.textures = { [data.texture] = data.textures[data.texture] }
+        end
         fList.Pilots[k].Data.limited = masterPilotDB[pilot_xws_id].limited
         fList.Pilots[k].Data.shipId = Ship
         fList.Pilots[k].Data.initiative = masterPilotDB[pilot_xws_id].initiative
@@ -1222,10 +1233,10 @@ function idSpawner(idTable)
             fList.Pilots[k].list = fList.Pilots[k].list .. '   ' .. name .. ' (' .. tostring(cost) .. ')\n'
             loadout = loadout + cost
 
-            fList.Upgrades[k][key].card = masterUpgradesDB[upgrade_xws_id].card or "{verifycache}https://raw.githubusercontent.com/" ..
+            fList.Upgrades[k][key].card = "{verifycache}https://raw.githubusercontent.com/" ..
                 repo .. "/x-wing2.0-project-goldenrod/" ..
                 Format .. "/src/images/En/upgrades/" .. upgrade_xws_id .. ".png"
-            if masterUpgradesDB[upgrade_xws_id].dual == true and not masterUpgradesDB[upgrade_xws_id].card_back then
+            if masterUpgradesDB[upgrade_xws_id].dual == true then
                 fList.Upgrades[k][key].cardB = "{verifycache}https://raw.githubusercontent.com/" ..
                     repo .. "/x-wing2.0-project-goldenrod/" ..
                     Format .. "/src/images/En/upgrades/" .. upgrade_xws_id .. "-sideb.png"

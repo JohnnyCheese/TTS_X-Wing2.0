@@ -28,7 +28,15 @@ function host.require(name)
 end
 host.require('Game.Component.Spawner.DataPad')
 local _ENV = host
-masterPilotDB, masterUpgradesDB = xwaMasterPilotDB, xwaMasterUpgradesDB
+loadPoints, spawnOptions = noop, noop
+for _, selectRules in ipairs({amgPoints, x2poPoints}) do
+    xwaPoints()
+    for id in pairs(xwaShipDB) do assert(masterShipDB[id]) end
+    selectRules()
+    for id in pairs(xwaShipDB) do assert(not masterShipDB[id]) end
+    assert(not masterUpgradesDB['powerdiverted-specialoperatives'])
+end
+xwaPoints()
 spawnNow = function(list) result = list end
 initiate = noop
 -- Minimal slot fixtures keep these tests offline and independent of points revisions.
@@ -61,33 +69,30 @@ for id,entry in pairs(xwaPilotDB) do
     if id:find(suffix,1,true) then
         n=n+1
         local data=spawn(id)
+        assert(result.Pilots[1].card:find('/pilots/'..id..'.png',1,true))
         if entry.ship_type=='sheathipedeiclassshuttle' then
-            assert(data.mesh:match('/special%-operatives/sheathipede%.obj$'))
-            assert(data.textures[data.texture]:match('/special%-operatives/sheathipede%.png$'))
+            assert(data.mesh:match('/sheathipedeiclassshuttle/sheathipedeiclassshuttle%.obj$'))
+            assert(data.textures[data.texture]:match('/sheathipedeiclassshuttle/Textures/standard%.jpg$'))
         end
         if entry.ship_type=='resistanceracer' then
-            local models = {
-                ['bokeevil'..suffix]='bo',
-                ['griffhalloran'..suffix]='griff',
-                ['hypefazon'..suffix]='hype',
-                ['freyafenris'..suffix]='freya',
-                ['torradoza'..suffix]='racer'
-            }
-            local model = assert(models[id])
-            assert(data.mesh:match('/racer/'..model..'%.obj$'))
+            assert(data.mesh:match('/resistanceracer/'..data.texture..'%.obj$'))
+            for key in pairs(data.textures) do assert(key==data.texture) end
             assert(id:find(data.texture..suffix,1,true))
-            assert(data.textures[data.texture]:match('/racer/'..data.texture..'%.png$'))
+            assert(data.textures[data.texture]:match('/resistanceracer/Textures/'..data.texture..'%.jpg$'))
             assert((table.find(data.actSet,'B')~=nil)==(entry.name~='Bo Keevil'))
         end
     end
 end
 assert(n==23)
-for k,entry in pairs(xwaUpgradesDB) do
-    if entry.card then
+local upgrades=0
+for k in pairs(xwaUpgradesDB) do
+    if k:find(suffix,1,true) or k=='maneuverassistmgk300' or k=='targetassistmgk300' then
+        upgrades=upgrades+1
         spawn('hodo'..suffix,{k})
-        assert(result.Upgrades[1][1].cardB and result.Upgrades[1][1].card)
+        assert(result.Upgrades[1][1].cardB and result.Upgrades[1][1].card:find('/upgrades/'..k..'.png',1,true))
     end
 end
+assert(upgrades==20)
 for _,pilot in ipairs({'disruptor'..suffix,'hansolo'..suffix,'lyttandree'}) do
     for _,mod in ipairs({'targetassistmgk300','maneuverassistmgk300','defenseassistmgk300'..suffix}) do
         local d=spawn(pilot,{mod})
@@ -186,4 +191,4 @@ removeShip()
 local eligible,why=pcall(builderSpawn)
 assert(not eligible and why:find('qualifying pilot'),tostring(why))
 spawn('jojo'..suffix,{'powerdiverted'..suffix})
-assert(result.Upgrades[1][1].cardB:find('powerdiverted%-sideb'))
+assert(result.Upgrades[1][1].cardB:find('powerdiverted%-specialoperatives%-sideb%.png$'))

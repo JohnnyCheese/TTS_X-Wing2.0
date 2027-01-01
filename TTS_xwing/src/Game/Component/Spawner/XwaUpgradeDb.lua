@@ -204,7 +204,6 @@ xwaUpgradeDb['seekermissiles-legendsandrelics'] = {
 }
 
 -- Special Operatives Reinforcements Pack
-local specialOps = 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/special-operatives/upgrades/'
 
 xwaUpgradeDb['heavytwinlaserturret-specialoperatives'] = {
     name = 'Heavy Twin Laser Turret',
@@ -212,7 +211,6 @@ xwaUpgradeDb['heavytwinlaserturret-specialoperatives'] = {
     limited = 1,
     restriction = { ship = { btls8kwing = true } },
     extended_width = true,
-    card = specialOps .. 'heavytwinlaserturret.jpg',
 }
 
 xwaUpgradeDb['gonky-specialoperatives'] = {
@@ -222,7 +220,6 @@ xwaUpgradeDb['gonky-specialoperatives'] = {
     charge = 2,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch' },
-    card = specialOps .. 'gonky.jpg',
 }
 
 xwaUpgradeDb['maneuverassistmgk300'] = {
@@ -232,7 +229,6 @@ xwaUpgradeDb['maneuverassistmgk300'] = {
     extended_width = true,
     add_action = { 'C' },
     maneuver_replacements = { wbl3 = 'bbl3', ws3 = 'bs3', wbr3 = 'bbr3' },
-    card = specialOps .. 'maneuverassistmgk300.jpg',
 }
 
 xwaUpgradeDb['targetassistmgk300'] = {
@@ -241,7 +237,6 @@ xwaUpgradeDb['targetassistmgk300'] = {
     restriction = { ship = { tierbheavy = true, firstordertierbheavy = true } },
     extended_width = true,
     add_action = { 'C' },
-    card = specialOps .. 'targetassistmgk300.jpg',
 }
 
 xwaUpgradeDb['lapizcutter-specialoperatives'] = {
@@ -253,7 +248,6 @@ xwaUpgradeDb['lapizcutter-specialoperatives'] = {
     add_slots = { 'Crew' },
     remove_slots = { 'Relay' },
     check_slots = true,
-    card = specialOps .. 'lapizcutter.jpg',
 }
 
 xwaUpgradeDb['sarnath-specialoperatives'] = {
@@ -263,7 +257,6 @@ xwaUpgradeDb['sarnath-specialoperatives'] = {
     charge = 3,
     restriction = { faction = { separatistalliance = true } },
     extended_width = true,
-    card = specialOps .. 'sarnath.jpg',
 }
 
 xwaUpgradeDb['pogglethelesser-specialoperatives'] = {
@@ -274,7 +267,6 @@ xwaUpgradeDb['pogglethelesser-specialoperatives'] = {
     extended_width = true,
     remove_slots = { 'Crew' },
     check_slots = true,
-    card = specialOps .. 'pogglethelesser.jpg',
 }
 
 xwaUpgradeDb['admiraltrench-specialoperatives'] = {
@@ -286,7 +278,6 @@ xwaUpgradeDb['admiraltrench-specialoperatives'] = {
     extended_width = true,
     remove_slots = { 'Crew' },
     check_slots = true,
-    card = specialOps .. 'admiraltrench.jpg',
 }
 
 xwaUpgradeDb['wattambor-specialoperatives'] = {
@@ -296,7 +287,6 @@ xwaUpgradeDb['wattambor-specialoperatives'] = {
     charge = 2,
     restriction = { faction = { separatistalliance = true } },
     extended_width = true,
-    card = specialOps .. 'wattambor.jpg',
 }
 
 xwaUpgradeDb['runehaako-specialoperatives'] = {
@@ -305,7 +295,6 @@ xwaUpgradeDb['runehaako-specialoperatives'] = {
     limited = 1,
     restriction = { faction = { separatistalliance = true } },
     extended_width = true,
-    card = specialOps .. 'runehaako.jpg',
 }
 
 xwaUpgradeDb['nutegunray-specialoperatives'] = {
@@ -314,7 +303,6 @@ xwaUpgradeDb['nutegunray-specialoperatives'] = {
     limited = 1,
     restriction = { faction = { separatistalliance = true } },
     extended_width = true,
-    card = specialOps .. 'nutegunray.jpg',
 }
 
 xwaUpgradeDb['echo-specialoperatives'] = {
@@ -324,7 +312,6 @@ xwaUpgradeDb['echo-specialoperatives'] = {
     charge = 2,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
-    card = specialOps .. 'echo.jpg',
 }
 
 xwaUpgradeDb['hunter-specialoperatives'] = {
@@ -333,7 +320,6 @@ xwaUpgradeDb['hunter-specialoperatives'] = {
     limited = 1,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
-    card = specialOps .. 'hunter.jpg',
 }
 
 xwaUpgradeDb['tech-specialoperatives'] = {
@@ -342,7 +328,6 @@ xwaUpgradeDb['tech-specialoperatives'] = {
     limited = 1,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
-    card = specialOps .. 'tech.jpg',
 }
 
 xwaUpgradeDb['omega-specialoperatives'] = {
@@ -352,7 +337,6 @@ xwaUpgradeDb['omega-specialoperatives'] = {
     charge = 2,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch' },
-    card = specialOps .. 'omega.jpg',
 }
 
 xwaUpgradeDb['wrecker-specialoperatives'] = {
@@ -361,7 +345,6 @@ xwaUpgradeDb['wrecker-specialoperatives'] = {
     limited = 1,
     extended_width = true,
     restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
-    card = specialOps .. 'wrecker.jpg',
 }
 
 xwaUpgradeDb['crosshair-specialoperatives'] = {
@@ -371,7 +354,6 @@ xwaUpgradeDb['crosshair-specialoperatives'] = {
     charge = 2,
     restriction = { faction = { galacticrepublic = true, galacticempire = true } },
     extended_width = true,
-    card = specialOps .. 'crosshair.jpg',
 }
 
 xwaUpgradeDb['themarauder-specialoperatives'] = {
@@ -380,7 +362,6 @@ xwaUpgradeDb['themarauder-specialoperatives'] = {
     limited = 1,
     restriction = { ship = { omicronclassattackshuttle = true } },
     extended_width = true,
-    card = specialOps .. 'themarauder.jpg',
 }
 
 xwaUpgradeDb['defenseassistmgk300-specialoperatives'] = {
@@ -389,17 +370,14 @@ xwaUpgradeDb['defenseassistmgk300-specialoperatives'] = {
     add_action = { 'C' },
     restriction = { ship = { tierbheavy = true, firstordertierbheavy = true } },
     extended_width = true,
-    card = specialOps .. 'defenseassistmgk300.jpg',
 }
 
-xwaUpgradeDb['powerdivertedturretspowerdivertedordnance-specialoperatives'] = {
+xwaUpgradeDb['powerdiverted-specialoperatives'] = {
     name = 'Power Diverted: Turrets / Power Diverted: Ordnance',
     slot = 'Configuration',
     dual = true,
-    card_back = specialOps .. 'powerdiverted-sideb.jpg',
     restriction = { ship = { btls8kwing = true } },
     extended_width = true,
-    card = specialOps .. 'powerdiverted.jpg',
 }
 
 return xwaUpgradeDb

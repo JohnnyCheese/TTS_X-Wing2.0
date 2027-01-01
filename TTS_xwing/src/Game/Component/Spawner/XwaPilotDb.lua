@@ -911,8 +911,6 @@ xwaPilotDb['ursawren-legendsandrelics'] = {
 
 
 -- Special Operatives Reinforcements Pack
-local specialOpsRoot = 'https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/assets/special-operatives/'
-local specialOps = specialOpsRoot .. 'pilots/'
 
 xwaPilotDb['iotasquadronpilot-specialoperatives'] = {
     name = 'Iota Squadron Pilot',
@@ -921,7 +919,6 @@ xwaPilotDb['iotasquadronpilot-specialoperatives'] = {
     initiative = 2,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'iotasquadronpilot.jpg',
 }
 
 xwaPilotDb['screech-specialoperatives'] = {
@@ -932,7 +929,6 @@ xwaPilotDb['screech-specialoperatives'] = {
     limited = 1,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'screech.jpg',
 }
 
 xwaPilotDb['thunderclap-specialoperatives'] = {
@@ -943,7 +939,6 @@ xwaPilotDb['thunderclap-specialoperatives'] = {
     limited = 1,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'thunderclap.jpg',
 }
 
 xwaPilotDb['pulse-specialoperatives'] = {
@@ -954,7 +949,6 @@ xwaPilotDb['pulse-specialoperatives'] = {
     limited = 1,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'pulse.jpg',
 }
 
 xwaPilotDb['disruptor-specialoperatives'] = {
@@ -966,7 +960,6 @@ xwaPilotDb['disruptor-specialoperatives'] = {
     charge = 3,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'disruptor.jpg',
 }
 
 xwaPilotDb['tormentor-specialoperatives'] = {
@@ -977,7 +970,6 @@ xwaPilotDb['tormentor-specialoperatives'] = {
     limited = 1,
     texture = 'firstorder',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'tormentor.jpg',
 }
 
 xwaPilotDb['hansolo-specialoperatives'] = {
@@ -989,7 +981,6 @@ xwaPilotDb['hansolo-specialoperatives'] = {
     charge = 1,
     texture = 'grey',
     action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
-    card = specialOps .. 'hansolo.jpg',
 }
 
 xwaPilotDb['tech-specialoperatives'] = {
@@ -1002,7 +993,6 @@ xwaPilotDb['tech-specialoperatives'] = {
     keywords = { 'Bad Batch', 'Clone' },
     texture = 'standard',
     action_set = { 'F', 'TL', 'BR', 'R' },
-    card = specialOps .. 'tech.jpg',
 }
 
 xwaPilotDb['hunter-specialoperatives'] = {
@@ -1015,7 +1005,6 @@ xwaPilotDb['hunter-specialoperatives'] = {
     keywords = { 'Bad Batch', 'Clone' },
     texture = 'standard',
     action_set = { 'F', 'TL', 'BR', 'R' },
-    card = specialOps .. 'hunter.jpg',
 }
 
 xwaPilotDb['wrecker-specialoperatives'] = {
@@ -1027,7 +1016,6 @@ xwaPilotDb['wrecker-specialoperatives'] = {
     keywords = { 'Bad Batch', 'Clone' },
     texture = 'standard',
     action_set = { 'F', 'TL', 'BR', 'R' },
-    card = specialOps .. 'wrecker.jpg',
 }
 
 xwaPilotDb['hodo-specialoperatives'] = {
@@ -1038,7 +1026,6 @@ xwaPilotDb['hodo-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F', 'TL', 'Rot' },
-    card = specialOps .. 'hodo.jpg',
 }
 
 xwaPilotDb['jojo-specialoperatives'] = {
@@ -1049,7 +1036,6 @@ xwaPilotDb['jojo-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F', 'TL', 'Rot' },
-    card = specialOps .. 'jojo.jpg',
 }
 
 xwaPilotDb['freyafenris-specialoperatives'] = {
@@ -1059,10 +1045,8 @@ xwaPilotDb['freyafenris-specialoperatives'] = {
     initiative = 4,
     limited = 1,
     charge = 2,
-    mesh = specialOpsRoot .. 'racer/freya.obj',
     texture = 'fenris',
     action_set = { 'F', 'E', 'BR', 'B' },
-    card = specialOps .. 'freyafenris.jpg',
 }
 
 xwaPilotDb['bokeevil-specialoperatives'] = {
@@ -1072,7 +1056,6 @@ xwaPilotDb['bokeevil-specialoperatives'] = {
     initiative = 4,
     limited = 1,
     charge = 2,
-    mesh = specialOpsRoot .. 'racer/bo.obj',
     texture = 'keevil',
     action_set = { 'F', 'E', 'BR' },
     -- Stunt Flyer applies to revealed turns only. Spend charges manually.
@@ -1081,7 +1064,6 @@ xwaPilotDb['bokeevil-specialoperatives'] = {
         wtl2 = { 'wtl2', 'wtl2z' }, wtr2 = { 'wtr2', 'wtr2z' },
         rtl3 = { 'rtl3', 'rtl3z' }, rtr3 = { 'rtr3', 'rtr3z' },
     },
-    card = specialOps .. 'bokeevil.jpg',
 }
 
 xwaPilotDb['griffhalloran-specialoperatives'] = {
@@ -1090,10 +1072,8 @@ xwaPilotDb['griffhalloran-specialoperatives'] = {
     ship_type = 'resistanceracer',
     initiative = 4,
     limited = 1,
-    mesh = specialOpsRoot .. 'racer/griff.obj',
     texture = 'halloran',
     action_set = { 'F', 'E', 'BR', 'B' },
-    card = specialOps .. 'griffhalloran.jpg',
 }
 
 xwaPilotDb['torradoza-specialoperatives'] = {
@@ -1104,7 +1084,6 @@ xwaPilotDb['torradoza-specialoperatives'] = {
     limited = 1,
     texture = 'doza',
     action_set = { 'F', 'E', 'BR', 'B' },
-    card = specialOps .. 'torradoza.jpg',
 }
 
 xwaPilotDb['hypefazon-specialoperatives'] = {
@@ -1114,10 +1093,8 @@ xwaPilotDb['hypefazon-specialoperatives'] = {
     initiative = 6,
     limited = 1,
     charge = 1,
-    mesh = specialOpsRoot .. 'racer/hype.obj',
     texture = 'fazon',
     action_set = { 'F', 'E', 'BR', 'B' },
-    card = specialOps .. 'hypefazon.jpg',
 }
 
 xwaPilotDb['omega-specialoperatives'] = {
@@ -1130,7 +1107,6 @@ xwaPilotDb['omega-specialoperatives'] = {
     keywords = { 'Bad Batch', 'Clone' },
     texture = 'standard',
     action_set = { 'F', 'TL', 'BR', 'R' },
-    card = specialOps .. 'omega.jpg',
 }
 
 xwaPilotDb['kalani-specialoperatives'] = {
@@ -1144,7 +1120,6 @@ xwaPilotDb['kalani-specialoperatives'] = {
     keywords = { 'Droid' },
     texture = 'standard',
     action_set = { 'C' },
-    card = specialOps .. 'kalani.jpg',
 }
 
 xwaPilotDb['runehaako-specialoperatives'] = {
@@ -1155,7 +1130,6 @@ xwaPilotDb['runehaako-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F' },
-    card = specialOps .. 'runehaako.jpg',
 }
 
 xwaPilotDb['nutegunray-specialoperatives'] = {
@@ -1166,7 +1140,6 @@ xwaPilotDb['nutegunray-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F' },
-    card = specialOps .. 'nutegunray.jpg',
 }
 
 xwaPilotDb['nuvovindi-specialoperatives'] = {
@@ -1177,7 +1150,6 @@ xwaPilotDb['nuvovindi-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F' },
-    card = specialOps .. 'nuvovindi.jpg',
 }
 
 xwaPilotDb['generalgrievous-specialoperatives'] = {
@@ -1188,7 +1160,6 @@ xwaPilotDb['generalgrievous-specialoperatives'] = {
     limited = 1,
     texture = 'standard',
     action_set = { 'F' },
-    card = specialOps .. 'generalgrievous.jpg',
 }
 
 return xwaPilotDb
