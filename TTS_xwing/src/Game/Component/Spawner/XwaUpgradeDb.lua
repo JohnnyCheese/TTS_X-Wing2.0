@@ -203,4 +203,181 @@ xwaUpgradeDb['seekermissiles-legendsandrelics'] = {
     extended_width = true,
 }
 
+-- Special Operatives Reinforcements Pack
+
+xwaUpgradeDb['heavytwinlaserturret-specialoperatives'] = {
+    name = 'Heavy Twin Laser Turret',
+    slot = 'Modification',
+    limited = 1,
+    restriction = { ship = { btls8kwing = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['gonky-specialoperatives'] = {
+    name = 'Gonky',
+    slot = 'Crew',
+    limited = 1,
+    charge = 2,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch' },
+}
+
+xwaUpgradeDb['maneuverassistmgk300'] = {
+    name = 'Maneuver-Assist MGK-300',
+    slot = 'Configuration',
+    restriction = { ship = { tierbheavy = true, firstordertierbheavy = true } },
+    extended_width = true,
+    add_action = { 'C' },
+    maneuver_replacements = { wbl3 = 'bbl3', ws3 = 'bs3', wbr3 = 'bbr3' },
+}
+
+xwaUpgradeDb['targetassistmgk300'] = {
+    name = 'Target-Assist MGK-300',
+    slot = 'Configuration',
+    restriction = { ship = { tierbheavy = true, firstordertierbheavy = true } },
+    extended_width = true,
+    add_action = { 'C' },
+}
+
+xwaUpgradeDb['lapizcutter-specialoperatives'] = {
+    name = 'Lapiz Cutter',
+    slot = 'Title',
+    limited = 1,
+    restriction = { faction = { separatistalliance = true }, ship = { sheathipedeiclassshuttle = true } },
+    extended_width = true,
+    add_slots = { 'Crew' },
+    remove_slots = { 'Relay' },
+    check_slots = true,
+}
+
+xwaUpgradeDb['sarnath-specialoperatives'] = {
+    name = 'Sarnath',
+    slot = 'Relay',
+    limited = 1,
+    charge = 3,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['pogglethelesser-specialoperatives'] = {
+    name = 'Poggle the Lesser',
+    slot = 'Crew',
+    limited = 1,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+    remove_slots = { 'Crew' },
+    check_slots = true,
+}
+
+xwaUpgradeDb['admiraltrench-specialoperatives'] = {
+    name = 'Admiral Trench',
+    slot = 'Crew',
+    limited = 1,
+    charge = 2,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+    remove_slots = { 'Crew' },
+    check_slots = true,
+}
+
+xwaUpgradeDb['wattambor-specialoperatives'] = {
+    name = 'Wat Tambor',
+    slot = 'Crew',
+    limited = 1,
+    charge = 2,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['runehaako-specialoperatives'] = {
+    name = 'Rune Haako',
+    slot = 'Crew',
+    limited = 1,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['nutegunray-specialoperatives'] = {
+    name = 'Nute Gunray',
+    slot = 'Crew',
+    limited = 1,
+    restriction = { faction = { separatistalliance = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['echo-specialoperatives'] = {
+    name = 'Echo',
+    slot = 'Crew',
+    limited = 1,
+    charge = 2,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
+}
+
+xwaUpgradeDb['hunter-specialoperatives'] = {
+    name = 'Hunter',
+    slot = 'Crew',
+    limited = 1,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
+}
+
+xwaUpgradeDb['tech-specialoperatives'] = {
+    name = 'Tech',
+    slot = 'Crew',
+    limited = 1,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
+}
+
+xwaUpgradeDb['omega-specialoperatives'] = {
+    name = 'Omega',
+    slot = 'Crew',
+    limited = 1,
+    charge = 2,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch' },
+}
+
+xwaUpgradeDb['wrecker-specialoperatives'] = {
+    name = 'Wrecker',
+    slot = 'Gunner',
+    limited = 1,
+    extended_width = true,
+    restriction = { squad_keyword = 'Bad Batch', exempt_faction = 'galacticrepublic' },
+}
+
+xwaUpgradeDb['crosshair-specialoperatives'] = {
+    name = 'Crosshair',
+    slot = 'Gunner',
+    limited = 1,
+    charge = 2,
+    restriction = { faction = { galacticrepublic = true, galacticempire = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['themarauder-specialoperatives'] = {
+    name = 'The Marauder',
+    slot = 'Title',
+    limited = 1,
+    restriction = { ship = { omicronclassattackshuttle = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['defenseassistmgk300-specialoperatives'] = {
+    name = 'Defense-Assist MGK-300',
+    slot = 'Configuration',
+    add_action = { 'C' },
+    restriction = { ship = { tierbheavy = true, firstordertierbheavy = true } },
+    extended_width = true,
+}
+
+xwaUpgradeDb['powerdiverted-specialoperatives'] = {
+    name = 'Power Diverted: Turrets / Power Diverted: Ordnance',
+    slot = 'Configuration',
+    dual = true,
+    restriction = { ship = { btls8kwing = true } },
+    extended_width = true,
+}
+
 return xwaUpgradeDb

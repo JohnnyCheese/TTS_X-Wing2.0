@@ -910,4 +910,256 @@ xwaPilotDb['ursawren-legendsandrelics'] = {
 
 
 
+-- Special Operatives Reinforcements Pack
+
+xwaPilotDb['iotasquadronpilot-specialoperatives'] = {
+    name = 'Iota Squadron Pilot',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 2,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['screech-specialoperatives'] = {
+    name = 'Screech',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 1,
+    limited = 1,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['thunderclap-specialoperatives'] = {
+    name = 'Thunderclap',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 2,
+    limited = 1,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['pulse-specialoperatives'] = {
+    name = 'Pulse',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 3,
+    limited = 1,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['disruptor-specialoperatives'] = {
+    name = 'Disruptor',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 4,
+    limited = 1,
+    charge = 3,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['tormentor-specialoperatives'] = {
+    name = 'Tormentor',
+    faction = 'firstorder',
+    ship_type = 'firstordertierbheavy',
+    initiative = 5,
+    limited = 1,
+    texture = 'firstorder',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['hansolo-specialoperatives'] = {
+    name = 'Han Solo',
+    faction = 'galacticempire',
+    ship_type = 'tierbheavy',
+    initiative = 4,
+    limited = 1,
+    charge = 1,
+    texture = 'grey',
+    action_set = { 'F', 'TL', 'BR', 'R', 'Rot' },
+}
+
+xwaPilotDb['tech-specialoperatives'] = {
+    name = 'Tech',
+    faction = 'galacticrepublic',
+    ship_type = 'omicronclassattackshuttle',
+    initiative = 4,
+    limited = 1,
+    charge = 2,
+    keywords = { 'Bad Batch', 'Clone' },
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'BR', 'R' },
+}
+
+xwaPilotDb['hunter-specialoperatives'] = {
+    name = 'Hunter',
+    faction = 'galacticrepublic',
+    ship_type = 'omicronclassattackshuttle',
+    initiative = 3,
+    limited = 1,
+    charge = 3,
+    keywords = { 'Bad Batch', 'Clone' },
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'BR', 'R' },
+}
+
+xwaPilotDb['wrecker-specialoperatives'] = {
+    name = 'Wrecker',
+    faction = 'galacticrepublic',
+    ship_type = 'omicronclassattackshuttle',
+    initiative = 2,
+    limited = 1,
+    keywords = { 'Bad Batch', 'Clone' },
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'BR', 'R' },
+}
+
+xwaPilotDb['hodo-specialoperatives'] = {
+    name = 'Hodo',
+    faction = 'rebelalliance',
+    ship_type = 'btls8kwing',
+    initiative = 3,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'Rot' },
+}
+
+xwaPilotDb['jojo-specialoperatives'] = {
+    name = 'Jojo',
+    faction = 'rebelalliance',
+    ship_type = 'btls8kwing',
+    initiative = 2,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'Rot' },
+}
+
+xwaPilotDb['freyafenris-specialoperatives'] = {
+    name = 'Freya Fenris',
+    faction = 'resistance',
+    ship_type = 'resistanceracer',
+    initiative = 4,
+    limited = 1,
+    charge = 2,
+    texture = 'fenris',
+    action_set = { 'F', 'E', 'BR', 'B' },
+}
+
+xwaPilotDb['bokeevil-specialoperatives'] = {
+    name = 'Bo Keevil',
+    faction = 'resistance',
+    ship_type = 'resistanceracer',
+    initiative = 4,
+    limited = 1,
+    charge = 2,
+    texture = 'keevil',
+    action_set = { 'F', 'E', 'BR' },
+    -- Stunt Flyer applies to revealed turns only. Spend charges manually.
+    execute_options = {
+        wtl1 = { 'wtl1', 'wtl1z' }, wtr1 = { 'wtr1', 'wtr1z' },
+        wtl2 = { 'wtl2', 'wtl2z' }, wtr2 = { 'wtr2', 'wtr2z' },
+        rtl3 = { 'rtl3', 'rtl3z' }, rtr3 = { 'rtr3', 'rtr3z' },
+    },
+}
+
+xwaPilotDb['griffhalloran-specialoperatives'] = {
+    name = 'Griff Halloran',
+    faction = 'resistance',
+    ship_type = 'resistanceracer',
+    initiative = 4,
+    limited = 1,
+    texture = 'halloran',
+    action_set = { 'F', 'E', 'BR', 'B' },
+}
+
+xwaPilotDb['torradoza-specialoperatives'] = {
+    name = 'Torra Doza',
+    faction = 'resistance',
+    ship_type = 'resistanceracer',
+    initiative = 5,
+    limited = 1,
+    texture = 'doza',
+    action_set = { 'F', 'E', 'BR', 'B' },
+}
+
+xwaPilotDb['hypefazon-specialoperatives'] = {
+    name = 'Hype Fazon',
+    faction = 'resistance',
+    ship_type = 'resistanceracer',
+    initiative = 6,
+    limited = 1,
+    charge = 1,
+    texture = 'fazon',
+    action_set = { 'F', 'E', 'BR', 'B' },
+}
+
+xwaPilotDb['omega-specialoperatives'] = {
+    name = 'Omega',
+    faction = 'scumandvillainy',
+    ship_type = 'omicronclassattackshuttle',
+    initiative = 1,
+    limited = 1,
+    charge = 2,
+    keywords = { 'Bad Batch', 'Clone' },
+    texture = 'standard',
+    action_set = { 'F', 'TL', 'BR', 'R' },
+}
+
+xwaPilotDb['kalani-specialoperatives'] = {
+    name = 'Kalani',
+    faction = 'separatistalliance',
+    ship_type = 'sheathipedeiclassshuttle',
+    initiative = 1,
+    limited = 1,
+    charge = 2,
+    condition = 'DRK-1 Probe Droid',
+    keywords = { 'Droid' },
+    texture = 'standard',
+    action_set = { 'C' },
+}
+
+xwaPilotDb['runehaako-specialoperatives'] = {
+    name = 'Rune Haako',
+    faction = 'separatistalliance',
+    ship_type = 'sheathipedeiclassshuttle',
+    initiative = 1,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F' },
+}
+
+xwaPilotDb['nutegunray-specialoperatives'] = {
+    name = 'Nute Gunray',
+    faction = 'separatistalliance',
+    ship_type = 'sheathipedeiclassshuttle',
+    initiative = 3,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F' },
+}
+
+xwaPilotDb['nuvovindi-specialoperatives'] = {
+    name = 'Nuvo Vindi',
+    faction = 'separatistalliance',
+    ship_type = 'sheathipedeiclassshuttle',
+    initiative = 3,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F' },
+}
+
+xwaPilotDb['generalgrievous-specialoperatives'] = {
+    name = 'General Grievous',
+    faction = 'separatistalliance',
+    ship_type = 'sheathipedeiclassshuttle',
+    initiative = 4,
+    limited = 1,
+    texture = 'standard',
+    action_set = { 'F' },
+}
+
 return xwaPilotDb
