@@ -261,17 +261,19 @@ local function initializeSpawnerAccessoryContext(context, spawnCard, bagPosition
     context.borrowedSources = {}
     context.accessories = context.bag.getObjects()
 
-    for _, accessory in ipairs(context.accessories) do
-        if accessory.name == 'Charge' or accessory.name == 'Force' or accessory.name == 'Shield' or
-            accessory.name == 'Energy' then
-            context.tokens[accessory.name] = context.bag.takeObject({
-                rotation = spawnCard.getRotation(),
-                guid = accessory.guid,
-                smooth = false
-            })
+    -- Keep templates as data so an interrupted spawn cannot strand tokens on the mat.
+    local rotation = spawnCard.getRotation()
+    for _, data in ipairs(context.bag.getData().ContainedObjects or {}) do
+        local name = data.Nickname
+        if name == 'Charge' or name == 'Force' or name == 'Shield' or name == 'Energy' then
+            -- Each copy and its flipped state need fresh GUIDs.
+            data.GUID = nil
+            for _, state in pairs(data.States or {}) do
+                state.GUID = nil
+            end
+            context.tokens[name] = { data = data, rotation = rotation }
         end
     end
-
 end
 
 local function takeSpawnerAccessorySource(context, parameters)
@@ -299,14 +301,14 @@ local function destroySpawnerAccessoryContext(context)
     if context.bag ~= nil then
         context.bag.destruct()
     end
-    for _, token in pairs(context.tokens or {}) do
-        token.destruct()
-    end
 end
 
 local function cloneSpawnerToken(session, template, position, ownerVar, owner, tokenName)
-    local token = session:track(template.clone())
-    token.setPosition(position)
+    local token = session:track(spawnObjectData({
+        data = template.data,
+        position = position,
+        rotation = template.rotation
+    }))
     token.setVar(ownerVar, owner)
     if tokenName ~= nil then
         token.setVar("charge_name", tokenName)
