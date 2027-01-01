@@ -4,12 +4,8 @@ local Vect = require("TTS_Lib.Vector.Vector")
 local Decker = require("Game.Component.Spawner.Decker")
 
 local Spawner = {}
-local PILOT_CARD_SCRIPT_URL =
-    "https://raw.githubusercontent.com/JohnnyCheese/TTS_X-Wing2.0/master/TTS_xwing/src/Game/Component/Spawner/PilotCard.lua"
 local LIMITED_PILOT_BULLET = "•"
-local cachedPilotCardScript = nil
-local pendingSpawnRequests = {}
-local isLoadingPilotCardScript = false
+local bundledPilotCard = require("Game.Component.Spawner.PilotCardSource")
 
 local function RotMatrix(axis, angDeg)
     local ang = math.rad(angDeg)
@@ -583,11 +579,10 @@ local function spawnPilotCardAndDial(context, pilot, pilotName, pilotCustomizati
 
     if card ~= '' and cardB ~= nil then
         local deck = Decker.Asset(card, cardB)
-        local spawnedCard = Decker.Card(deck, 1, 1)
+        local spawnedCard = Decker.Card(deck, 1, 1, {script = pilotCardScript})
         pilotCard = session:track(spawnedCard:spawn({ position = pos, rotation = rot }))
         pilotCard.setName(pilotName)
         pilotCard.setDescription(pilot.list)
-        pilotCard.setLuaScript(pilotCardScript)
         pilotCard.setTable("PointsTrackerConfig", {
             landscape = pilot.standardized_loadout == true,
             visible = ShouldShowShipPointsTrackerForCurrentLayout()
@@ -1273,45 +1268,6 @@ local function spawnSquad(request, pilotCardScript)
     session:finishSynchronousPhase()
 end
 
-local function loadPilotCardScript()
-    if isLoadingPilotCardScript then
-        return
-    end
-
-    isLoadingPilotCardScript = true
-    WebRequest.get(PILOT_CARD_SCRIPT_URL, function(request)
-        if request.is_error then
-            local hadQueuedSpawns = #pendingSpawnRequests > 0
-            pendingSpawnRequests = {}
-            isLoadingPilotCardScript = false
-            if hadQueuedSpawns then
-                printToAll("Failed to download pilot card script; squad was not spawned.", { 1, 0.2, 0.2 })
-            end
-            return
-        end
-        if not request.is_done then
-            return
-        end
-        if request.text == nil or request.text == "" then
-            local hadQueuedSpawns = #pendingSpawnRequests > 0
-            pendingSpawnRequests = {}
-            isLoadingPilotCardScript = false
-            if hadQueuedSpawns then
-                printToAll("Downloaded pilot card script was empty; squad was not spawned.", { 1, 0.2, 0.2 })
-            end
-            return
-        end
-
-        cachedPilotCardScript = request.text
-        isLoadingPilotCardScript = false
-        local queuedSpawns = pendingSpawnRequests
-        pendingSpawnRequests = {}
-        for _, queuedRequest in ipairs(queuedSpawns) do
-            spawnSquad(queuedRequest, cachedPilotCardScript)
-        end
-    end)
-end
-
 function Spawner.newSpawner(listTable)
     local compositeBase = nil
     if CompositeBase_GUID ~= nil then
@@ -1328,17 +1284,7 @@ function Spawner.newSpawner(listTable)
     end
 
     local request = createSpawnRequest(listTable)
-    if cachedPilotCardScript ~= nil then
-        spawnSquad(request, cachedPilotCardScript)
-        return
-    end
-
-    table.insert(pendingSpawnRequests, request)
-    loadPilotCardScript()
+    spawnSquad(request, bundledPilotCard)
 end
-
--- Fetch while Global loads so normal player-initiated spawns remain synchronous.
-loadPilotCardScript()
-
 
 return Spawner

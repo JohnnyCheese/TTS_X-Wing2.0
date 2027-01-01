@@ -6,7 +6,7 @@ workshop_id = '2486128992' -- mod workshop ID
 --  (set it to 1 above it when updating the mod)
 --  workshop ID is the number following "filedetails/?id=" in the page link
 
--- A version check is triggered on object load
+-- CheckVersion remains available for manual checks.
 function onLoad()
     -- script carrier object hiding
     self.interactable = false
@@ -14,7 +14,6 @@ function onLoad()
     self.tooltip = false
     self.lock()
     self.setPosition({ 0, -5, 0 })
-    CheckVersion()
 end
 
 -- Initiate version check
