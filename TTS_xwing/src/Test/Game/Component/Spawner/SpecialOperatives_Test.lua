@@ -192,3 +192,13 @@ local eligible,why=pcall(builderSpawn)
 assert(not eligible and why:find('qualifying pilot'),tostring(why))
 spawn('jojo'..suffix,{'powerdiverted'..suffix})
 assert(result.Upgrades[1][1].cardB:find('powerdiverted%-specialoperatives%-sideb%.png$'))
+
+self.clearInputs, pChecker = function() end, function() end
+for _,name in ipairs({'Power Diverted', 'Power Diverted: Turrets', 'Power Diverted: Ordnance',
+    'Power Diverted: Turrets / Power Diverted: Ordnance', 'power diverted: turrets/power diverted: ordnance'}) do
+    lista = 'Jojo + '..name..' / Hodo'
+    finalList = {Faction='rebelalliance', Pilots={}, Upgrades={}, Aux={}, AuxU={}}
+    parseList()
+    assert(finalList.Pilots[1]=='jojo'..suffix and finalList.Pilots[2]=='hodo'..suffix)
+    assert(finalList.Upgrades[1][1]=='powerdiverted'..suffix)
+end

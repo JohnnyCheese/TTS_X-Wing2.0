@@ -2830,6 +2830,9 @@ pilotsWithDash["g4r-gor v"] = true
 pilotsWithDash["g4r-g0r v"] = true
 
 alternateSpelling = {}
+alternateSpelling["power diverted"] = 'Power Diverted: Turrets / Power Diverted: Ordnance'
+alternateSpelling["power diverted: turrets"] = alternateSpelling["power diverted"]
+alternateSpelling["power diverted: ordnance"] = alternateSpelling["power diverted"]
 alternateSpelling["0-66"] = 'O-66'
 alternateSpelling["g4r-gor v/m"] = 'G4R-G0R V/M'
 alternateSpelling["integrated s-foils (closed)"] = 'Integrated S-foils'
@@ -2900,6 +2903,13 @@ function parseList()
             end
         end
 
+        -- A slash between the two faces of Power Diverted is part of the upgrade.
+        ships = ships:gsub('([^+/]+)%s*/%s*([^+/]+)', function(left, right)
+            if left:lower():match('^%s*power diverted: turrets%s*$')
+                and right:lower():match('^%s*power diverted: ordnance%s*$') then
+                return 'Power Diverted'
+            end
+        end)
         pilotsList = mysplit(ships, '/', true)
         local rest = ""
         for i, pilot in ipairs(pilotsList) do
